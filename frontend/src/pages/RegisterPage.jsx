@@ -37,6 +37,7 @@ export default function RegisterPage() {
 
   useEffect(() => {
     let active = true;
+
     api
       .get('/departments')
       .then(({ data }) => {
@@ -53,6 +54,7 @@ export default function RegisterPage() {
           setDepartmentsError(true);
         }
       });
+
     return () => {
       active = false;
     };
@@ -77,14 +79,17 @@ export default function RegisterPage() {
       setError('Passwords do not match.');
       return;
     }
+
     if (password.length < 8) {
       setError('Password must be at least 8 characters.');
       return;
     }
 
     setSubmitting(true);
+
     try {
       const selectedByName = departmentSelection.startsWith('name:');
+
       await register({
         name: name.trim(),
         email: email.trim(),
@@ -95,15 +100,20 @@ export default function RegisterPage() {
           : departmentSelection
             ? Number(departmentSelection)
             : null,
-        ...(selectedByName ? { departmentName: departmentSelection.slice(5) } : {})
+        ...(selectedByName
+          ? { departmentName: departmentSelection.slice(5) }
+          : {})
       });
+
       navigate('/login', {
         state: {
           message: 'Account created successfully. Log in to continue.'
         }
       });
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not create the account. Please try again.'));
+      setError(
+        getErrorMessage(err, 'Could not create the account. Please try again.')
+      );
     } finally {
       setSubmitting(false);
     }
@@ -113,32 +123,53 @@ export default function RegisterPage() {
     <div className="auth-page">
       <aside className="auth-aside">
         <div>
-          <span className="eyebrow">Join Capstone Grid</span>
-          <h2>One account for the whole capstone journey.</h2>
+          <span className="eyebrow">START YOUR JOURNEY</span>
+
+          <h2>Build. Collaborate. Achieve.</h2>
+
           <p>
-            Students keep their work organized. Teachers review, guide and grade. Everyone can
-            explore what the university is building.
+            Join Capstone Grid and bring your academic projects into one
+            organized workspace. Connect with your team, share ideas and
+            turn your concepts into real projects.
           </p>
         </div>
+
         <ul className="auth-list">
-          <li>Students: create and submit projects</li>
-          <li>Teachers: manage sections and reviews</li>
-          <li>Everyone: explore public capstones</li>
+          <li>🎓 Create and manage academic projects</li>
+          <li>🤝 Collaborate with students and teachers</li>
+          <li>📊 Track project progress and feedback</li>
+          <li>🚀 Showcase your work to the community</li>
         </ul>
+
+        <div>
+          <p className="muted">
+            Your next big project starts with one account.
+          </p>
+        </div>
       </aside>
 
       <div className="auth-main">
         <div className="auth-card auth-card-wide">
           <header className="auth-header">
-            <h1>Create your account</h1>
-            <p className="muted">Choose your role and fill in your details.</p>
+            <span className="eyebrow">CREATE YOUR PROFILE</span>
+
+            <h1>Join Capstone Grid</h1>
+
+            <p className="muted">
+              Fill in your details to get started with your capstone journey.
+            </p>
           </header>
 
-          {error && <div className="alert alert-error" role="alert">{error}</div>}
+          {error && (
+            <div className="alert alert-error" role="alert">
+              {error}
+            </div>
+          )}
+
           {departmentsError && (
             <div className="alert alert-warning" role="status">
-              The department list could not be loaded. Built-in options are shown. Start the API and
-              reload this page to enable registration.
+              The department list could not be loaded. Built-in options are
+              shown. Start the API and reload this page to enable registration.
             </div>
           )}
 
@@ -153,7 +184,7 @@ export default function RegisterPage() {
                 autoComplete="name"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="Full name"
+                placeholder="Enter your full name"
                 minLength={2}
                 maxLength={120}
                 required
@@ -178,11 +209,17 @@ export default function RegisterPage() {
               <select
                 name="departmentId"
                 value={departmentSelection}
-                onChange={(event) => setDepartmentSelection(event.target.value)}
+                onChange={(event) =>
+                  setDepartmentSelection(event.target.value)
+                }
               >
-                <option value="">Select a department (optional)</option>
+                <option value="">Select your department (optional)</option>
+
                 {departments.map((department) => (
-                  <option key={department.department_id} value={department.department_id}>
+                  <option
+                    key={department.department_id}
+                    value={department.department_id}
+                  >
                     {department.name}
                   </option>
                 ))}
@@ -198,7 +235,7 @@ export default function RegisterPage() {
                   autoComplete="new-password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  placeholder="At least 8 characters"
+                  placeholder="Minimum 8 characters"
                   minLength={8}
                   required
                 />
@@ -211,21 +248,31 @@ export default function RegisterPage() {
                   name="confirmPassword"
                   autoComplete="new-password"
                   value={confirmPassword}
-                  onChange={(event) => setConfirmPassword(event.target.value)}
-                  placeholder="Repeat your password"
+                  onChange={(event) =>
+                    setConfirmPassword(event.target.value)
+                  }
+                  placeholder="Re-enter password"
                   minLength={8}
                   required
                 />
               </label>
             </div>
 
-            <button className="btn btn-primary btn-block" type="submit" disabled={submitting}>
-              {submitting ? 'Creating account...' : 'Create account'}
+            <button
+              className="btn btn-primary btn-block"
+              type="submit"
+              disabled={submitting}
+            >
+              {submitting ? 'Creating your account...' : 'Create Account →'}
             </button>
           </form>
 
           <p className="auth-switch">
-            Already have an account? <Link to="/login">Log in</Link>
+            Already part of Capstone Grid? <Link to="/login">Log in</Link>
+          </p>
+
+          <p className="muted" style={{ textAlign: 'center', fontSize: '13px' }}>
+            Start organizing your ideas and projects today.
           </p>
         </div>
       </div>
