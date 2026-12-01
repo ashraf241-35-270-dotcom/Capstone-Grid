@@ -30,6 +30,7 @@ export default function LoginPage() {
     event.preventDefault();
     setError('');
     setSubmitting(true);
+
     try {
       await login({ email: email.trim(), password, role });
       setEmail('');
@@ -47,31 +48,57 @@ export default function LoginPage() {
     <div className="auth-page">
       <aside className="auth-aside">
         <div>
-          <span className="eyebrow">Welcome back</span>
-          <h2>Your capstone work is waiting.</h2>
+          <span className="eyebrow">CAPSTONE GRID</span>
+
+          <h2>
+            Welcome back.
+            <br />
+            Let's continue
+            <br />
+            building something
+            <br />
+            <span>great.</span>
+          </h2>
+
           <p>
-            Pick up your project, review submissions or check the latest feedback from your
-            supervisor.
+            Your academic projects, team collaboration and
+            progress updates — all in one organized workspace.
           </p>
         </div>
+
         <ul className="auth-list">
-          <li>Private project repositories</li>
-          <li>Structured feedback, marks and ratings</li>
-          <li>Milestones and deadline tracking</li>
+          <li>✓ Manage your academic projects</li>
+          <li>✓ Collaborate with your team</li>
+          <li>✓ Track milestones and deadlines</li>
+          <li>✓ Receive feedback from supervisors</li>
         </ul>
+
+        <div className="auth-aside-footer">
+          <span>Ideas into innovation.</span>
+        </div>
       </aside>
 
       <div className="auth-main">
         <div className="auth-card">
           <header className="auth-header">
-            <h1>Log in to Capstone Grid</h1>
-            <p className="muted">Use the account type that matches your role.</p>
+            <span className="eyebrow">YOUR WORKSPACE</span>
+            <h1>Sign in to your account</h1>
+            <p className="muted">
+              Welcome back! Please enter your details.
+            </p>
           </header>
 
           {location.state?.message && (
-            <div className="alert alert-success" role="status">{location.state.message}</div>
+            <div className="alert alert-success" role="status">
+              {location.state.message}
+            </div>
           )}
-          {error && <div className="alert alert-error" role="alert">{error}</div>}
+
+          {error && (
+            <div className="alert alert-error" role="alert">
+              {error}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} noValidate autoComplete="off">
             <RoleSelect value={role} onChange={setRole} />
@@ -84,7 +111,7 @@ export default function LoginPage() {
                 autoComplete="off"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="Example: you@university.edu"
+                placeholder="you@example.com"
                 required
               />
             </label>
@@ -102,16 +129,28 @@ export default function LoginPage() {
               />
             </label>
 
-            <button className="btn btn-primary btn-block" type="submit" disabled={submitting}>
-              {submitting ? 'Logging in...' : 'Log in'}
+            <div className="auth-switch">
+              <Link to="/forgot-password">
+                Forgot password?
+              </Link>
+            </div>
+
+            <button
+              className="btn btn-primary btn-block"
+              type="submit"
+              disabled={submitting}
+            >
+              {submitting ? 'Signing in...' : 'Sign in to Capstone Grid →'}
             </button>
           </form>
 
-          <p className="auth-switch">
-            New to Capstone Grid? <Link to="/register">Create an account</Link>
-          </p>
-          <p className="auth-switch">
-            <Link to="/forgot-password">Forgot your password?</Link>
+          <div className="auth-switch">
+            Don't have an account?{' '}
+            <Link to="/register">Create an account</Link>
+          </div>
+
+          <p className="muted" style={{ textAlign: 'center', fontSize: '12px' }}>
+            Your academic journey starts here.
           </p>
         </div>
       </div>
