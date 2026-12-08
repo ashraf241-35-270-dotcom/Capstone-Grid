@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import NotificationCenter from './NotificationCenter.jsx';
 
@@ -14,9 +14,15 @@ export function initialsOf(name = '') {
   );
 }
 
+function navLinkClass({ isActive }) {
+  return isActive ? 'nav-link active' : 'nav-link';
+}
+
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const onLoginRoute = location.pathname === '/login';
 
   function handleLogout() {
     logout();
@@ -32,11 +38,11 @@ export default function Navbar() {
         </Link>
 
         <nav className="nav-links" aria-label="Main navigation">
-          <Link to="/explore">Explore</Link>
-          {user && <Link to="/dashboard">Dashboard</Link>}
-          {user && <Link to="/sections">Sections</Link>}
-          {user?.role === 'Student' && <Link to="/projects">Projects</Link>}
-          {user?.role === 'Teacher' && <Link to="/projects">Project tracking</Link>}
+          <NavLink className={navLinkClass} to="/explore">Explore</NavLink>
+          {user && <NavLink className={navLinkClass} to="/dashboard">Dashboard</NavLink>}
+          {user && <NavLink className={navLinkClass} to="/sections">Sections</NavLink>}
+          {user?.role === 'Student' && <NavLink className={navLinkClass} to="/projects">Projects</NavLink>}
+          {user?.role === 'Teacher' && <NavLink className={navLinkClass} to="/projects">Project tracking</NavLink>}
         </nav>
 
         <div className="nav-actions">
@@ -56,8 +62,18 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link className="btn btn-ghost btn-sm" to="/login">Log in</Link>
-              <Link className="btn btn-primary btn-sm" to="/register">Create account</Link>
+              <Link
+                className={onLoginRoute ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm'}
+                to="/login"
+              >
+                Log in
+              </Link>
+              <Link
+                className={onLoginRoute ? 'btn btn-ghost btn-sm' : 'btn btn-primary btn-sm'}
+                to="/register"
+              >
+                Create account
+              </Link>
             </>
           )}
         </div>
