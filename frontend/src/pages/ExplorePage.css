@@ -1,0 +1,461 @@
+/* ==========================================================================
+   Capstone Grid — Explore Page Styles
+   Scoped under .cg-explore-* to keep global styles clean and predictable.
+   ========================================================================== */
+
+.cg-explore-head {
+  background:
+    radial-gradient(640px 260px at 95% 0%, rgba(15, 118, 110, 0.08), transparent 65%),
+    #ffffff;
+  border-bottom: 1px solid var(--line);
+  padding: 36px 0 26px;
+}
+
+.cg-explore-head-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cg-explore-head h1 {
+  margin: 0 0 6px;
+}
+
+.cg-explore-head p {
+  margin: 0;
+  max-width: 54ch;
+}
+
+.cg-explore-tabs {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #f5f7fb;
+}
+
+.cg-explore-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  white-space: nowrap;
+}
+
+.cg-explore-tab:hover {
+  color: var(--ink);
+}
+
+.cg-explore-tab.is-active {
+  background: #ffffff;
+  color: var(--brand-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Main Explore Layout ---------- */
+
+.cg-explore-body {
+  padding: 30px 0 64px;
+}
+
+.cg-explore-layout {
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------- Sidebar Filters ---------- */
+
+.cg-explore-sidebar {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cg-explore-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.cg-explore-sidebar-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cg-explore-reset-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--brand);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.cg-explore-reset-link:hover {
+  text-decoration: underline;
+}
+
+.cg-explore-sidebar .field {
+  margin-bottom: 0;
+}
+
+.cg-explore-sidebar .field select {
+  padding: 9px 11px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Results Toolbar & Active Chips ---------- */
+
+.cg-explore-results {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cg-explore-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cg-explore-search-form {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cg-explore-search-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.cg-explore-search-icon {
+  position: absolute;
+  left: 13px;
+  display: inline-flex;
+  color: #7b8ba1;
+  pointer-events: none;
+}
+
+.cg-explore-search-input {
+  width: 100%;
+  padding: 10px 38px 10px 38px;
+  background: #ffffff;
+  border: 1px solid #cfd8e5;
+  border-radius: 11px;
+  font-size: 0.94rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cg-explore-search-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.cg-explore-search-clear {
+  position: absolute;
+  right: 8px;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.cg-explore-search-clear:hover {
+  background: #f1f5fa;
+  color: var(--ink);
+}
+
+.cg-explore-mobile-filter-btn {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border: 1px solid #cfd8e5;
+  border-radius: 11px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cg-explore-filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.cg-explore-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cg-explore-count {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.cg-explore-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cg-explore-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid #cde2de;
+  border-radius: 999px;
+  background: #eff8f6;
+  color: var(--brand-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.cg-explore-chip:hover {
+  background: #e1f3ef;
+}
+
+/* ---------- Project Cards ---------- */
+
+.cg-explore-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.cg-explore-card {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.cg-explore-card:hover {
+  border-color: #c5d3e3;
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+.cg-explore-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cg-explore-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cg-explore-category-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.cg-explore-card-title {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.28;
+}
+
+.cg-explore-card-desc {
+  margin: 0;
+  color: #3b4b61;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cg-explore-expand-btn {
+  justify-self: start;
+  border: 0;
+  padding: 0;
+  margin-top: -6px;
+  background: transparent;
+  color: var(--brand);
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.cg-explore-expand-btn:hover {
+  text-decoration: underline;
+}
+
+.cg-explore-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e9eef5;
+}
+
+.cg-explore-facts dt {
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cg-explore-facts dd {
+  margin: 3px 0 0;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cg-explore-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.cg-explore-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cg-explore-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 44px 24px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed #cbd6e4;
+  border-radius: 16px;
+}
+
+.cg-explore-empty h3 {
+  margin: 0;
+}
+
+.cg-explore-empty p {
+  margin: 0;
+  max-width: 44ch;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .cg-explore-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cg-explore-sidebar {
+    position: static;
+  }
+
+  .cg-explore-sidebar.is-collapsed-mobile {
+    display: none;
+  }
+
+  .cg-explore-mobile-filter-btn {
+    display: inline-flex;
+  }
+
+  .cg-explore-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cg-explore-head {
+    padding: 26px 0 20px;
+  }
+
+  .cg-explore-tabs {
+    width: 100%;
+  }
+
+  .cg-explore-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .cg-explore-search-form {
+    width: 100%;
+  }
+
+  .cg-explore-card {
+    padding: 18px;
+  }
+
+  .cg-explore-facts {
+    grid-template-columns: 1fr;
+  }
+}
