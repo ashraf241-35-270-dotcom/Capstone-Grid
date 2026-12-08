@@ -16,7 +16,16 @@ const PUBLIC_PROJECTS_FROM = `
   LEFT JOIN sections s ON s.section_id = p.section_id
   LEFT JOIN users teacher ON teacher.user_id = s.teacher_id
   LEFT JOIN categories c ON c.category_id = p.category_id`;
-const PUBLIC_PROJECTS_WHERE = "p.visibility = 'Public' AND p.status IN ('Accepted', 'Archived')";
+const PUBLIC_PROJECTS_WHERE = "p.visibility = 'Public'";
+const EXPLORE_STATUSES = [
+  'Draft',
+  'In Progress',
+  'Submitted',
+  'Under Review',
+  'Accepted',
+  'Changes Requested',
+  'Archived'
+];
 const PUBLIC_PROJECT_PAGE_SIZE = 24;
 
 const storage = multer.diskStorage({
@@ -286,8 +295,8 @@ router.get('/explore', async (req, res) => {
   const status = req.query.status === undefined || req.query.status === ''
     ? null
     : req.query.status;
-  if (status !== null && !['Accepted', 'Archived'].includes(status)) {
-    return res.status(400).json({ error: 'Status must be Accepted or Archived.' });
+  if (status !== null && !EXPLORE_STATUSES.includes(status)) {
+    return res.status(400).json({ error: 'Please select a valid project status.' });
   }
 
   const pageValue = req.query.page === undefined ? '1' : req.query.page;
@@ -338,7 +347,7 @@ router.get('/explore', async (req, res) => {
               (SELECT r.rating FROM reviews r WHERE r.project_id = p.project_id ORDER BY r.reviewed_at DESC, r.review_id DESC LIMIT 1) AS latest_review_rating
          ${PUBLIC_PROJECTS_FROM}
         WHERE ${whereSql}
-        ORDER BY CASE WHEN p.status = 'Archived' THEN p.archived_at ELSE p.created_at END DESC,
+        ORDER BY CASE WHEN p.status = 'Archived' THEN COALESCE(p.archived_at, p.created_at) ELSE p.created_at END DESC,
                  p.project_id DESC
         LIMIT ? OFFSET ?`,
       [...params, PUBLIC_PROJECT_PAGE_SIZE, offset]
@@ -405,7 +414,7 @@ router.get('/explore', async (req, res) => {
       teachers,
       categories,
       departments,
-      statuses: ['Accepted', 'Archived']
+      statuses: EXPLORE_STATUSES
     },
     pagination: {
       page,
