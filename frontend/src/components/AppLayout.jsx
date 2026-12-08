@@ -2,6 +2,8 @@ import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar.jsx';
 
 export default function AppLayout() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <div className="app-shell">
       <Navbar />
@@ -10,8 +12,8 @@ export default function AppLayout() {
       </main>
       <footer className="footer">
         <div className="container footer-inner">
-          <span>Capstone Grid</span>
-          <span>Centralized capstone submissions, reviews and archive.</span>
+          <span>Capstone Grid · Centralized capstone submissions, reviews and archive.</span>
+          <span>&copy; {currentYear} Grid Team. All rights reserved.</span>
         </div>
       </footer>
     </div>
